@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Register Page{% endblock %}
+{% block content %}
+
+<div>
+    <h1>Registration Form</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div role="alert">
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        {% for i in form %}
+            <div>
+                <label>{{ i.label }}</label>
+                {{ i }}
+                {% for error in i.errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit">Submit registration</button>
+    </form>
+</div>
+    
+{% endblock %}
